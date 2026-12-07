@@ -1,3 +1,4 @@
+import type { DefaultTheme } from "vitepress";
 import { defineConfig, loadEnv } from "vitepress";
 import { generateSidebar } from "vitepress-sidebar";
 import { VitePWA } from "vite-plugin-pwa";
@@ -7,6 +8,71 @@ import { pwaConfig } from "./pwa.config";
 // mode: '' 会加载 .env 文件（只加载 VITE_ 开头的变量）
 const env = loadEnv("", process.cwd());
 
+type NavItem = { text: string; link: string };
+
+const zhNav: NavItem[] = [
+  { text: "首页", link: "/" },
+  { text: "组件", link: "/components/" },
+  { text: "Utils", link: "/utils/" },
+  { text: "规范", link: "/standard/" },
+  { text: "事故", link: "/incidents/" },
+];
+
+const enNav: NavItem[] = [
+  { text: "Home", link: "/en/" },
+  { text: "Components", link: "/en/components/" },
+  { text: "Utils", link: "/en/utils/" },
+  { text: "Standard", link: "/en/standard/" },
+  { text: "Incidents", link: "/en/incidents/" },
+];
+
+const sidebarOptions = {
+  collapsed: false,
+  capitalizeFirst: true,
+  useTitleFromFileHeading: true,
+  useTitleFromFrontmatter: true,
+  useFolderTitleFromIndexFile: true,
+  hyphenToSpace: true,
+  includeFolderIndexFile: true,
+  debugPrint: false,
+} as const;
+
+// 根据导航生成多侧边栏：导航项变化时，左侧菜单同步变化
+function buildSidebar(
+  nav: NavItem[],
+  documentRootPath: string,
+  home: string,
+  exclude: string[] = [],
+): DefaultTheme.Sidebar {
+  const options = {
+    ...sidebarOptions,
+    documentRootPath,
+    excludeByGlobPattern: ["README.md", ...exclude],
+  };
+
+  const sidebars: DefaultTheme.SidebarMulti = {
+    [home]: generateSidebar(options) as DefaultTheme.SidebarItem[],
+  };
+
+  for (const item of nav) {
+    if (item.link === home) continue;
+
+    const scanStartPath = item.link.slice(home.length).replace(/\/+$/, "");
+    sidebars[item.link] = {
+      base: item.link,
+      items: generateSidebar({
+        ...options,
+        scanStartPath,
+        resolvePath: item.link,
+        rootGroupText: item.text,
+        rootGroupLink: item.link,
+      }) as DefaultTheme.SidebarItem[],
+    };
+  }
+
+  return sidebars;
+}
+
 export default defineConfig({
   srcDir: "./src",
   base: env.VITE_BASE_URL || "/",
@@ -14,8 +80,8 @@ export default defineConfig({
   head: [
     ["link", { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" }],
   ],
-  title: "SITE_TITLE",
-  description: "PROJECT_DESCRIPTION",
+  title: "vitepress-docs-demo",
+  description: "Vitepress docs.",
   outDir: "./dist",
   vite: {
     plugins: [VitePWA(pwaConfig)],
@@ -24,8 +90,8 @@ export default defineConfig({
     root: {
       label: "简体中文",
       lang: "zh-CN",
-      title: "SITE_TITLE",
-      description: "PROJECT_DESCRIPTION",
+      title: "vitepress-docs-demo",
+      description: "Vitepress docs.",
       themeConfig: {
         logo: "/favicon.svg",
         lastUpdated: {
@@ -39,24 +105,8 @@ export default defineConfig({
           label: "大纲",
           level: [2, 3],
         },
-        nav: [
-          { text: "首页", link: "/" },
-          { text: "组件", link: "/posts/components/index.md" },
-          { text: "Utils", link: "/posts/utils/index.md" },
-          { text: "规范", link: "/posts/standard/index.md" },
-          { text: "事故", link: "/posts/incidents/index.md" },
-        ],
-        sidebar: generateSidebar({
-          documentRootPath: "src",
-          scanStartPath: "/posts",
-          collapsed: false,
-          capitalizeFirst: true,
-          useTitleFromFileHeading: true,
-          useTitleFromFrontmatter: true,
-          hyphenToSpace: true,
-          excludePattern: ["README.md"],
-          debugPrint: false,
-        }),
+        nav: zhNav,
+        sidebar: buildSidebar(zhNav, "src", "/", ["en", "en/**"]),
         search: {
           provider: "local",
           options: {
@@ -78,19 +128,19 @@ export default defineConfig({
           },
         },
         socialLinks: [
-          { icon: "github", link: "https://github.com/GITHUB_USERNAME" },
+          { icon: "github", link: "https://github.com/afei" },
         ],
         footer: {
           message: "基于 MIT 许可发布",
-          copyright: "Copyright © 2019-present AUTHOR_NAME",
+          copyright: "Copyright © 2019-present afei",
         },
       },
     },
     en: {
       label: "English",
       lang: "en",
-      title: "SITE_TITLE",
-      description: "PROJECT_DESCRIPTION",
+      title: "vitepress-docs-demo",
+      description: "Vitepress docs.",
       themeConfig: {
         logo: "/favicon.svg",
         lastUpdated: {
@@ -104,24 +154,8 @@ export default defineConfig({
           label: "On this page",
           level: [2, 3],
         },
-        nav: [
-          { text: "Home", link: "/en/" },
-          { text: "Components", link: "/en/posts/components/index.md" },
-          { text: "Utils", link: "/en/posts/utils/index.md" },
-          { text: "Standard", link: "/en/posts/standard/index.md" },
-          { text: "Incidents", link: "/en/posts/incidents/index.md" },
-        ],
-        sidebar: generateSidebar({
-          documentRootPath: "src/en",
-          scanStartPath: "/posts",
-          collapsed: false,
-          capitalizeFirst: true,
-          useTitleFromFileHeading: true,
-          useTitleFromFrontmatter: true,
-          hyphenToSpace: true,
-          excludePattern: ["README.md"],
-          debugPrint: false,
-        }),
+        nav: enNav,
+        sidebar: buildSidebar(enNav, "src/en", "/en/"),
         search: {
           provider: "local",
           options: {
@@ -143,11 +177,11 @@ export default defineConfig({
           },
         },
         socialLinks: [
-          { icon: "github", link: "https://github.com/GITHUB_USERNAME" },
+          { icon: "github", link: "https://github.com/afei" },
         ],
         footer: {
           message: "Released under the MIT License.",
-          copyright: "Copyright © 2019-present AUTHOR_NAME",
+          copyright: "Copyright © 2019-present afei",
         },
       },
     },

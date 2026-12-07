@@ -2,15 +2,15 @@
 layout: home
 
 hero:
-  name: 'SITE_TITLE'
-  text: 'Vitepress demo.'
+  name: 'vitepress-docs-demo'
+  text: 'Vitepress docs.'
   actions:
     - theme: brand
       text: Get Started
-      link: /posts/standard/index.md
+      link: /en/standard/index.md
     - theme: alt
       text: Github
-      link: https://github.com/GITHUB_USERNAME
+      link: https://github.com/afei
 
 features:
   - icon: 🎣

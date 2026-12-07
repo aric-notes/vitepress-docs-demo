@@ -6,9 +6,9 @@ export const pwaConfig: Partial<VitePWAOptions> = {
   injectRegister: null,
   includeAssets: ['favicon.svg'],
   manifest: {
-    name: 'SITE_TITLE',
-    short_name: 'SITE_TITLE',
-    description: 'PROJECT_DESCRIPTION',
+    name: 'vitepress-docs-demo',
+    short_name: 'vitepress-docs-demo',
+    description: 'Vitepress docs.',
     theme_color: '#3eaf7c',
     background_color: '#ffffff',
     display: 'standalone',

@@ -1,6 +1,6 @@
 /**
  * 按钮组件示例代码
- * 文件位置: docs/posts/components/basic/button-code.tsx
+ * 文件位置: docs/components/basic/button-code.tsx
  */
 
 // @ts-nocheck - 这是文档示例代码，忽略类型检查

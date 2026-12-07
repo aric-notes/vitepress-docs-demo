@@ -43,10 +43,12 @@ pnpm preview
 │   ├── pwa.config.ts        # PWA 配置
 │   └── theme/               # 自定义主题（含 PwaUpdatePrompt.vue）
 ├── src/                     # 文档源目录
-│   ├── posts/               # 中文文档
-│   ├── en/posts/            # 英文文档
+│   ├── components/          # 组件文档
+│   ├── utils/               # 工具函数文档
+│   ├── standard/            # 规范文档
+│   ├── incidents/           # 事故文档
 │   ├── index.md             # 中文首页
-│   └── en/index.md          # 英文首页
+│   └── en/                  # 英文文档（同结构）
 ├── public/                  # 静态资源
 ├── .env                     # 环境变量（VITE_ 开头）
 ├── package.json
@@ -55,13 +57,13 @@ pnpm preview
 
 ## 添加内容
 
-在 `src/posts/` 或 `src/en/posts/` 目录下创建 `.md` 文件，侧边栏会自动生成。
+在 `src/` 或 `src/en/` 目录下创建 `.md` 文件，侧边栏会自动生成。左侧菜单由顶部导航驱动，修改导航项后侧边栏会同步变化。
 
 ## 配置
 
-编辑 `docs/.vitepress/config.mts` 可自定义：
+编辑 `.vitepress/config.mts` 可自定义：
 - 站点标题和描述
-- 导航菜单
+- 导航菜单（同时决定左侧菜单分组）
 - 主题设置
 - 社交链接
 
