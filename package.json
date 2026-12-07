@@ -1,0 +1,20 @@
+{
+  "name": "vitepress-docs-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Vitepress demo.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vitepress dev .",
+    "build": "vitepress build ."
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitepress": "^1.6.4",
+    "vitepress-sidebar": "^1.41.0",
+    "vue": "^3.5.47",
+    "workbox-window": "^7.4.1"
+  }
+}
