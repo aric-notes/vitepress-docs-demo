@@ -80,6 +80,6 @@ VITE_BASE_URL=/your-project-name/
 
 ## 部署到 GitHub Pages
 
-1. 在 GitHub 仓库设置中，将 Pages Source 设为 `main` 分支的 `/docs` 目录
+1. 在 GitHub 仓库设置中，将 Pages Source 设为 `gh-pages` 分支
 2. 修改 `.github/workflows/deploy.yml` 中的配置
-3. 推送代码后，工作流会构建站点并自动提交到 `main/docs`（含 `.nojekyll`），GitHub Pages 随后发布该目录
+3. 推送代码后，工作流会构建站点并发布到 `gh-pages` 分支，源码分支保持干净
