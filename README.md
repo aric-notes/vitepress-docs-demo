@@ -80,6 +80,6 @@ VITE_BASE_URL=/your-project-name/
 
 ## 部署到 GitHub Pages
 
-1. 在 GitHub 仓库设置中，将 Pages Source 设为 `gh-pages` 分支
+1. 在 GitHub 仓库设置中，将 Pages Source 设为 `GitHub Actions`
 2. 修改 `.github/workflows/deploy.yml` 中的配置
-3. 推送代码后，工作流会构建站点并发布到 `gh-pages` 分支，源码分支保持干净
+3. 推送代码后，工作流构建站点并通过 `actions/deploy-pages` 发布，不需要 `gh-pages` 分支，源码分支保持干净
