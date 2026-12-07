@@ -128,11 +128,11 @@ export default defineConfig({
           },
         },
         socialLinks: [
-          { icon: "github", link: "https://github.com/afei" },
+          { icon: "github", link: "https://github.com/afeiship" },
         ],
         footer: {
           message: "基于 MIT 许可发布",
-          copyright: "Copyright © 2019-present afei",
+          copyright: "Copyright © 2019-present afeiship",
         },
       },
     },
@@ -177,11 +177,11 @@ export default defineConfig({
           },
         },
         socialLinks: [
-          { icon: "github", link: "https://github.com/afei" },
+          { icon: "github", link: "https://github.com/afeiship" },
         ],
         footer: {
           message: "Released under the MIT License.",
-          copyright: "Copyright © 2019-present afei",
+          copyright: "Copyright © 2019-present afeiship",
         },
       },
     },
