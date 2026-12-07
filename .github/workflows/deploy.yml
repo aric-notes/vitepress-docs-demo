@@ -4,16 +4,21 @@ on:
   push:
     branches:
       - main
+    # 部署提交只改 docs/，忽略它避免自我触发
+    paths-ignore:
+      - 'docs/**'
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    concurrency:
-      group: ${{ github.workflow }}-${{ github.ref }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -50,19 +55,19 @@ jobs:
       - name: Build VitePress site
         run: pnpm build
 
-      - name: Deploy to GitHub Pages
+      # Pages 源设置为 main 分支 /docs，并且不要走 Jekyll 转换
+      - name: Disable Jekyll
+        run: touch dist/.nojekyll
+
+      - name: Deploy to main/docs
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: main
           publish_dir: ./dist
-
-      - name: Output deployment URL
-        run: |
-          REPO_NAME=${{ github.repository }}
-          PAGE_URL="https://${{ github.repository_owner }}.github.io/${REPO_NAME#*/}/"
-          echo "🚀 Deployed to: $PAGE_URL"
-          echo "$PAGE_URL"
-          echo "site_url=$PAGE_URL" >> $GITHUB_OUTPUT
+          destination_dir: docs
+          keep_files: false
+          commit_message: 'chore: deploy docs [skip ci]'
 
       - name: Add to summary
         run: |
@@ -70,4 +75,4 @@ jobs:
           PAGE_URL="https://${{ github.repository_owner }}.github.io/${REPO_NAME#*/}/"
           echo "### 🎉 Deployed to: $PAGE_URL" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "Access URL: [$PAGE_URL]($PAGE_URL)" >> $GITHUB_STEP_SUMMARY 
+          echo "Access URL: [$PAGE_URL]($PAGE_URL)" >> $GITHUB_STEP_SUMMARY
